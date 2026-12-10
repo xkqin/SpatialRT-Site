@@ -315,15 +315,16 @@ export const T = {
     zoo: 'Capsule Zoo: all 72 Matterport3D buildings of R2R-CE, InternScenes-Home, five skyscraper canyons, seven OpenFly districts.',
   },
 
-  // Streets and interiors. The 528 pictures are their own set (the City Atlas wall): never present them as a share of the 17,288.
-  // The plan has one dot per indoor venue, not per door.
+  // Streets and interiors. The first number is the city's count of interiors, 17,288 (owner, 12-09: 「我们实际室内场景不止500个你再看看有
+  // 1w7多个」); the wall only pictures interiors. The 528 pictures are their own set (the City Atlas wall): never write "528 of the
+  // 17,288". The plan has one dot per indoor venue, not per door. All three numbers are the paper's.
   rooms: {
     eye: 'Streets and interiors',
     h: 'Walk off the street and through the door.',
     lead: 'SpatialWorld is a city-to-interior metropolis: streets, airspace and rooms are one connected world. Its 6,991 enterable buildings hold 17,288 two-story indoor venues behind 50,202 automatic doors, each door checked at 0.44 cm threshold clearance for humanoids, quadrupeds and wheeled bases.',
     modes: [
-      {b: '528 interiors', n: 528, l: 'interiors, one picture each, captured in Unreal Engine'},
-      {b: '17,288 venues', n: 17288, l: 'enterable indoor venues in 6,991 buildings, one dot each'},
+      {b: '17,288 interiors', n: 17288, l: 'enterable two-story interiors in one city. On the wall: interiors captured in Unreal Engine'},
+      {b: '6,991 buildings', n: 6991, l: 'enterable two-story buildings. Every dot is one of their 17,288 indoor venues'},
       {b: 'Street to lobby', n: 50202, l: 'automatic doors. Street to lobby in one take, live UE 5.8.2'},
     ],
     note: 'Each picture is one interior. Point at a picture to bring it forward.',

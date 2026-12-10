@@ -553,7 +553,8 @@ function roomsInit(host, R, ui, modes, lobby, st) {
       cx.drawImage(wall, c * iw, r * ih, iw, ih, x, y, w, h); cx.shadowBlur = 0;
       cx.strokeStyle = ac; cx.lineWidth = 2 * dpr; cx.strokeRect(x, y, w, h);
     }
-    return shown.length;
+    // the number is the city's count of interiors, not of the pictures: it counts up while the wall fills
+    return modes[0].n * ease(clamp(u / D));
   }
 
   function drawPlan(u, W, H, dpr, ac) {
