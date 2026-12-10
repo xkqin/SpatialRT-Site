@@ -157,6 +157,7 @@ svg{display:block}
 .flow i{flex:1 1 20px;min-width:18px;height:1px;background:var(--line2);position:relative;overflow:hidden}
 .flow i::before{content:'';position:absolute;inset:0 auto 0 -40%;width:40%;background:var(--acc);animation:run 1.8s linear infinite}
 @keyframes run{to{transform:translateX(350%)}}
+.md .ack{margin:26px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
 
 /* previous / next, foot */
 .dpn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:60px}
