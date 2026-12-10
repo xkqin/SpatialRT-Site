@@ -2,9 +2,11 @@
 // Numbers follow the paper. The ones marked "film capture" or "measured for this capture" were measured for the intro film:
 // the wall's frame rates, its capsule and traffic counts, the pair's 9.7 ms and its 94 vehicles (film r4, 2026-12-08).
 
-// The public site (spatialrt.com and its github.io address) has no film yet: there the film's section, tile and links stay out.
-// Add ?film=0 to see that version anywhere.
-const NO_FILM = /(^|\.)spatialrt\.com$|\.github\.io$/.test(location.hostname) || new URLSearchParams(location.search).get('film') === '0';
+// Where the film comes from. The public site (spatialrt.com and its github.io address) streams it as HLS from its own repository,
+// xkqin/SpatialRT-Media on GitHub Pages (Pages refuses files over 100 MB, so the film is cut into pieces of a few MB). The lab server
+// plays the MP4s it holds under /films/; the local preview passes /film/ through to them. Add ?hls=1 to play the stream anywhere.
+const PUB = /(^|\.)spatialrt\.com$|\.github\.io$/.test(location.hostname) || new URLSearchParams(location.search).get('hls') === '1';
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
 export const LINKS = {
   paper: 'https://arxiv.org/abs/2612.14607',
@@ -14,15 +16,25 @@ export const LINKS = {
 };
 
 export const FILM = {
-  // local preview: same-origin pass-through (/film/). Elsewhere the site sits on the server that holds the films (/films/); empty = no film.
-  base: NO_FILM ? '' : /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? '/film/' : '/films/',
-  dir: 'spatialrt-intro-v1/r4/',
-  sources: [
-    {label: '2K', file: 'SpatialRT-Intro-2K.mp4'},
-    {label: '1080p', file: 'SpatialRT-Intro-1080p.mp4'},
-    {label: '720p', file: 'SpatialRT-Intro-720p.mp4'},
-  ],
-  poster: 'poster.jpg?v=r4a',
+  ...(PUB ? {
+    base: 'https://xkqin.github.io/SpatialRT-Media/',
+    dir: 'film/r4/',
+    // master.m3u8 holds every quality (the player picks by the line); master_<q>.m3u8 one quality each
+    hls: 'master',
+    sources: [{label: 'Auto'}, {label: '2K', q: '2k', h: 1440}, {label: '1080p', q: '1080p', h: 1080}, {label: '720p', q: '720p', h: 720}],
+    start: 1,
+    poster: 'poster.jpg',
+  } : {
+    base: LOCAL ? '/film/' : '/films/',
+    dir: 'spatialrt-intro-v1/r4/',
+    sources: [
+      {label: '2K', file: 'SpatialRT-Intro-2K.mp4'},
+      {label: '1080p', file: 'SpatialRT-Intro-1080p.mp4'},
+      {label: '720p', file: 'SpatialRT-Intro-720p.mp4'},
+    ],
+    start: 0,
+    poster: 'poster.jpg?v=r4a',
+  }),
   duration: 223.2,
   sound: 'narrated in English',
   chapters: [
@@ -369,7 +381,8 @@ export const T = {
   foot: {
     line: 'SpatialRT. Rendering as a tensor operation.',
   },
-  nav: [['capsule', 'Capsule'], ['operator', 'Operator'], ['proof', 'Proof'], ['wall', '8,192'], ['compat', 'Compatibility'], ['world', 'World'], ['rl', 'RL'], ['film', 'Film']],
+  // the bar at the top: two pages of the site, then the paper and the code as icons
+  nav: [['docs/', 'Docs'], ['blog/', 'Blog']],
 };
 
 export const CONCEPTS = [

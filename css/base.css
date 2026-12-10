@@ -44,9 +44,12 @@ h3{font:600 clamp(19px,1.7vw,26px)/1.2 var(--f-d);letter-spacing:-.02em}
 .nav.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(1.4);border-color:var(--line)}
 .logo{display:inline-flex;align-items:center;gap:10px;font:700 18px var(--f-d);letter-spacing:-.02em}.logo b{color:var(--acc);font-weight:700}
 .mark{width:26px;height:26px}.mark .mk{fill:var(--acc)}
-.nav-l{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--sub)}.nav-l a:hover{color:var(--ink)}
-.nav .nav-cta{height:36px;padding:0 16px;font-size:13.5px}
-@media (max-width:900px){.nav-l{display:none}.nav .nav-cta{margin-left:auto}}
+.nav-l{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:14px;color:var(--sub)}.nav-l a:hover{color:var(--ink)}
+/* the paper and the code: two icons after the words */
+.nav-ic{display:flex;gap:4px;margin-left:-4px}
+.nav-i{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--sub);transition:color .2s,background .2s}
+.nav-i svg{width:21px;height:21px}.nav-i:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+@media (max-width:520px){.nav{gap:16px}.nav-l{gap:16px}.nav-ic{gap:0;margin-left:-8px}}
 
 .hud{position:absolute;z-index:3;display:flex;flex-direction:column;gap:5px;font:400 12px/1.2 var(--f-m);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.84);text-shadow:0 1px 8px rgba(0,0,0,.85);pointer-events:none}
 .hud.tl{top:18px;left:20px}.hud.bl{bottom:18px;left:20px}.hud.br{bottom:18px;right:20px;text-align:right}
@@ -314,6 +317,14 @@ a.hp-c:hover{border-color:var(--acc);transform:translateY(-2px)}
 .fp-ch em{font:400 11.5px var(--f-m);font-style:normal;color:var(--dim)}.fp-ch button:hover{background:var(--bg2);color:var(--ink)}
 .fp-ch li.on button{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--ink)}.fp-ch li.on em{color:var(--acc)}
 .fp-credit{position:relative;z-index:1;font-size:12.5px;color:var(--dim)}
+.fp-q small{font:400 10px var(--f-m);opacity:.7;margin-left:2px}
+/* the film in the hero: its chapters are one row of chips that scrolls sideways */
+.fp.strip{gap:12px}
+.fp.strip .fp-ch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+.fp.strip .fp-ch::-webkit-scrollbar{display:none}.fp.strip .fp-ch li{flex:none}
+.fp.strip .fp-ch button{gap:8px;padding:7px 13px;font-size:13px;white-space:nowrap;border:1px solid var(--line);border-radius:999px}
+.fp.strip .fp-ch li.on button{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.fp.strip .fp-credit{font-size:11.5px;margin-top:-4px}
 .fp.wait .fp-frame::after{content:'';position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:var(--acc);animation:spin .9s linear infinite;z-index:2}
 html.theatre{overflow:hidden}.fp.th{position:fixed;inset:0;z-index:200;background:#000;padding:3vh 3vw;align-content:center}
 .fp.th .fp-frame{width:min(100%,(100vh - 170px)*16/9);margin-inline:auto}.fp.th .fp-ch{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.fp.th .fp-ch button{font-size:12.5px;padding:7px 10px}.fp.th .fp-credit{display:none}

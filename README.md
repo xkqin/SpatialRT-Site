@@ -30,6 +30,9 @@ Then open `http://localhost:8000/`. The docs are at `/docs/`, the blog at `/blog
 | `docs/` | the documentation: shell, styles, script, and every page in `pages.md` |
 | `blog/` | the blog: the post list, shared styles and script, one folder per post |
 | `media/` | videos and pictures of SpatialWorld, and the fonts |
+| `vendor/` | [hls.js](https://github.com/video-dev/hls.js) 1.7.4, which plays the film |
+
+The intro film at the top of the landing page streams as HLS from its own repository, [xkqin/SpatialRT-Media](https://github.com/xkqin/SpatialRT-Media) (GitHub Pages refuses files over 100 MB, so the film is cut into pieces of a few MB).
 
 ## Editing
 
@@ -40,4 +43,4 @@ Then open `http://localhost:8000/`. The docs are at `/docs/`, the blog at `/blog
 
 ## License
 
-The code of the site (HTML, CSS, JavaScript and the text of the docs and the blog) is under the [Apache License 2.0](LICENSE). The videos and pictures in `media/` are © the SpatialRT authors and are not covered by that licence. The fonts keep their own licences: Inter under the SIL Open Font License 1.1 ([`media/fonts/LICENSE-Inter.txt`](media/fonts/LICENSE-Inter.txt)), DejaVu Sans Mono under the Bitstream Vera licence ([`media/fonts/LICENSE-DejaVu.txt`](media/fonts/LICENSE-DejaVu.txt)).
+The code of the site (HTML, CSS, JavaScript and the text of the docs and the blog) is under the [Apache License 2.0](LICENSE). The videos and pictures in `media/`, and the film, are © the SpatialRT authors and are not covered by that licence. hls.js keeps its own Apache 2.0 notice ([`vendor/hls.js-1.7.4/LICENSE`](vendor/hls.js-1.7.4/LICENSE)). The fonts keep their own licences: Inter under the SIL Open Font License 1.1 ([`media/fonts/LICENSE-Inter.txt`](media/fonts/LICENSE-Inter.txt)), DejaVu Sans Mono under the Bitstream Vera licence ([`media/fonts/LICENSE-DejaVu.txt`](media/fonts/LICENSE-DejaVu.txt)).
