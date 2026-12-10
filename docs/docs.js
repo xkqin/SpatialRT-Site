@@ -1,6 +1,6 @@
 // SpatialRT docs. One page shell; every page lives in pages.md and is rendered here.
 // To change a page, edit pages.md and raise V (and the ?v= in index.html when this file or docs.css change).
-const V = '6';
+const V = '7';
 const VERSION = '0.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];

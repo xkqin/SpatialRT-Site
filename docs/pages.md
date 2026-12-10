@@ -1227,7 +1227,7 @@ Apache 2.0. New source files start with:
 # SPDX-License-Identifier: Apache-2.0
 ```
 
-<p class="ack" id="thanks">We thank Yuqi Meng and Maohua Xu for their support throughout this work.</p>
+<p class="ack" id="thanks">We thank everyone who helped with this project: the IPEC team at Shanghai AI Lab, as well as Yuqi Meng, Maohua Xu and others.</p>
 
 <!-- page: help | Getting help -->
 
