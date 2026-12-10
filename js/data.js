@@ -18,7 +18,7 @@ export const LINKS = {
 export const FILM = {
   ...(PUB ? {
     base: 'https://xkqin.github.io/SpatialRT-Media/',
-    dir: 'film/r4/',
+    dir: 'film/r5/',
     // master.m3u8 holds every quality (the player picks by the line); master_<q>.m3u8 one quality each
     hls: 'master',
     sources: [{label: 'Auto'}, {label: '2K', q: '2k', h: 1440}, {label: '1080p', q: '1080p', h: 1080}, {label: '720p', q: '720p', h: 720}],
@@ -26,19 +26,19 @@ export const FILM = {
     poster: 'poster.jpg',
   } : {
     base: LOCAL ? '/film/' : '/films/',
-    dir: 'spatialrt-intro-v1/r4/',
+    dir: 'spatialrt-intro-v1/r5/',
     sources: [
       {label: '2K', file: 'SpatialRT-Intro-2K.mp4'},
       {label: '1080p', file: 'SpatialRT-Intro-1080p.mp4'},
       {label: '720p', file: 'SpatialRT-Intro-720p.mp4'},
     ],
     start: 0,
-    poster: 'poster.jpg?v=r4a',
+    poster: 'poster.jpg?v=r5a',
   }),
   duration: 223.2,
   sound: 'narrated in English',
   chapters: [
-    [0, 'Cold open'], [7.2, 'Title'], [14.4, 'The bottleneck'], [28.8, 'Scene Capsule'], [39.6, 'The SplitSpace operator'],
+    [0, 'Cold open'], [7.2, 'Title'], [14.4, 'The bottleneck'], [28.8, 'Scene Capsule'], [39.6, 'The CUDA operator'],
     [50.4, 'Engine on, engine off'], [75.6, 'SpatialWorld'], [122.4, '8,192 cameras at once'], [129.6, 'The camera wall'],
     [140.4, 'Inside the operator'], [169.2, 'Throughput'], [187.2, 'Reinforcement learning'], [198, 'Not only Unreal, two lines'], [212.4, 'Credits'],
   ],
