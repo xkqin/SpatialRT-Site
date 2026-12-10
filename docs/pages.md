@@ -40,8 +40,6 @@ If SpatialRT helps your research, please cite the paper:
 }
 ```
 
-<p class="ack" id="thanks">We thank Yuqi Meng and Maohua Xu for their support throughout this work.</p>
-
 <!-- page: installation | Installation -->
 
 SpatialRT is a Python package with one CUDA library inside. It needs no graphics driver, no display server and no ray-tracing cores: CUDA and PyTorch are enough.
@@ -1228,6 +1226,8 @@ Apache 2.0. New source files start with:
 # Copyright 2026 The SpatialRT Team. All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 ```
+
+<p class="ack" id="thanks">We thank Yuqi Meng and Maohua Xu for their support throughout this work.</p>
 
 <!-- page: help | Getting help -->
 
