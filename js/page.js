@@ -37,8 +37,11 @@ const sec = (id, inner, cls = '') => el(`<section class="sec s-${id} ${cls}" id=
 function segs(root, fn) { $$('button', root).forEach((b) => b.addEventListener('click', () => { $$('button', root).forEach((x) => x.classList.toggle('on', x === b)); fn(b.dataset.d, b); })); }
 const stats = () => `<ul class="hstats">${T.stats.map((s) => `<li><p><b data-v="${fmt(s.n, s.d || 0)}"></b><small>${s.u}</small></p><span>${s.l}</span></li>`).join('')}</ul>`;
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-// the paper and the code, as icons in the bar at the top: a page with lines, and GitHub's mark
+// the paper, its Hugging Face page and the code, as icons in the bar at the top: a page with lines, a hugging face, and GitHub's mark
 const DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5.5 2H14l6 6v12.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-17A1.5 1.5 0 0 1 5.5 2zM7.5 10.8h9v1.7h-9zM7.5 14.4h9v1.7h-9zM7.5 18h5.5v1.7H7.5z"/></svg>';
+// a face with eyes and an open smile, two hands holding its cheeks; the mask cuts the features and a thin gap round each hand
+const HF_HANDS = '<rect x="1.8" y="15.6" width="6.2" height="4.6" rx="2.3" transform="rotate(-32 4.9 17.9)"/><rect x="16" y="15.6" width="6.2" height="4.6" rx="2.3" transform="rotate(32 19.1 17.9)"/>';
+const HF = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="hf-cut"><rect width="24" height="24" fill="#fff"/><ellipse cx="8.7" cy="8.6" rx="1.2" ry="1.45"/><ellipse cx="15.3" cy="8.6" rx="1.2" ry="1.45"/><path d="M7.3 11.7c.9 2.9 2.7 4.4 4.7 4.4s3.8-1.5 4.7-4.4z"/><g stroke="#000" stroke-width="2.2">${HF_HANDS}</g></mask></defs><circle cx="12" cy="10.8" r="8.8" fill="currentColor" mask="url(#hf-cut)"/><g fill="currentColor">${HF_HANDS}</g></svg>`;
 const GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 // links that leave the site open in a new tab
 const out = (href, inner, cls = 'btn ghost', label = '') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener"${label ? ` title="${label}" aria-label="${label}"` : ''}>${inner}</a>`;
@@ -467,12 +470,12 @@ const ORDER = {
   bento: ['proof', 'wall', 'capsule', 'operator', 'compat', 'join', 'speed', 'world', 'rooms', 'rl', 'code', 'bottleneck', 'help'],
 };
 const app = $('#app');
-app.before(el(`<nav class="nav"><a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><div class="nav-l">${T.nav.map(([href, n]) => `<a href="${href}">${n}</a>`).join('')}<span class="nav-ic">${out(LINKS.paper, DOC, 'nav-i', 'Paper on arXiv')}${out(LINKS.code, GH, 'nav-i', 'Code on GitHub')}</span></div></nav>`));
+app.before(el(`<nav class="nav"><a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><div class="nav-l">${T.nav.map(([href, n]) => `<a href="${href}">${n}</a>`).join('')}<span class="nav-ic">${out(LINKS.paper, DOC, 'nav-i', 'Paper on arXiv')}${out(LINKS.hf, HF, 'nav-i', 'Paper page on Hugging Face')}${out(LINKS.code, GH, 'nav-i', 'Code on GitHub')}</span></div></nav>`));
 app.append(HERO[C.id]());
 for (const id of ORDER[C.id]) app.append(id === 'wall' ? S.wall(C.id === 'metro' ? {pin: true} : {}) : S[id]());
 app.after(el(`<footer class="ft"><div class="wrap">
   <a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><p class="ft-line">${T.foot.line}</p>
-  <p class="ft-pills"><a class="btn ghost" href="#film">Film</a><a class="btn ghost" href="docs/">Docs</a><a class="btn ghost" href="blog/">Blog</a>${out(LINKS.paper, 'Paper')}${out(LINKS.code, 'Code')}</p>
+  <p class="ft-pills"><a class="btn ghost" href="#film">Film</a><a class="btn ghost" href="docs/">Docs</a><a class="btn ghost" href="blog/">Blog</a>${out(LINKS.paper, 'Paper')}${out(LINKS.hf, 'Hugging Face')}${out(LINKS.code, 'Code')}</p>
   <p class="ft-o">${T.orgs.join('<i></i>')}</p><p class="ft-c">${FILM.music}</p>
 </div></footer>`));
 // colourway picker (part of the bid; every swatch recolours the page at once)

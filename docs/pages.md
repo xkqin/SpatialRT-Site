@@ -20,6 +20,7 @@ There is no scene graph, no draw call and no graphics context. That is why it ru
 ## Learn more
 
 - [The paper](https://arxiv.org/abs/2612.14607) on arXiv: *SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation*.
+- [The paper page](https://huggingface.co/papers/2612.14607) on Hugging Face.
 - [The code](https://github.com/xkqin/SpatialRT) on GitHub, under Apache 2.0.
 - [The project site](../): results, the city, the compatibility lists.
 - [The blog](../blog/): how SplitSpace works, and what it does to training.
@@ -1306,4 +1307,4 @@ The build path exists (MSVC, a `.dll`), but every published number is from Linux
 
 ### Where are the paper and the code?
 
-The paper is on arXiv: [2612.14607](https://arxiv.org/abs/2612.14607). The code is on GitHub: [xkqin/SpatialRT](https://github.com/xkqin/SpatialRT), under Apache 2.0. To cite the paper, see [Citation](?p=index#citation).
+The paper is on arXiv: [2612.14607](https://arxiv.org/abs/2612.14607), and its page on Hugging Face is [huggingface.co/papers/2612.14607](https://huggingface.co/papers/2612.14607). The code is on GitHub: [xkqin/SpatialRT](https://github.com/xkqin/SpatialRT), under Apache 2.0. To cite the paper, see [Citation](?p=index#citation).

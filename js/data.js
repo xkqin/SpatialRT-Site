@@ -10,6 +10,8 @@ const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 
 export const LINKS = {
   paper: 'https://arxiv.org/abs/2612.14607',
+  // the paper's page on Hugging Face Papers
+  hf: 'https://huggingface.co/papers/2612.14607',
   code: 'https://github.com/xkqin/SpatialRT',
   issues: 'https://github.com/xkqin/SpatialRT/issues',
   contribute: 'https://github.com/xkqin/SpatialRT/blob/main/.github/CONTRIBUTING.md',

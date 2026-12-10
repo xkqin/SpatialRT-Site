@@ -5,6 +5,7 @@ The source of [https://www.spatialrt.com/](https://www.spatialrt.com/), the proj
 SpatialRT is a pure-CUDA rendering engine that decouples photorealistic rendering from physics for embodied AI.
 
 - Paper: [SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation](https://arxiv.org/abs/2612.14607) (arXiv:2612.14607)
+- Paper page on Hugging Face: [huggingface.co/papers/2612.14607](https://huggingface.co/papers/2612.14607)
 - Code: [xkqin/SpatialRT](https://github.com/xkqin/SpatialRT)
 
 The site is static: plain HTML, CSS and JavaScript modules (WebGL2 and Canvas 2D), no build step and no CDN. GitHub Pages serves this repository as it is.
