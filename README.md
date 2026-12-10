@@ -1,6 +1,6 @@
 # SpatialRT website
 
-The source of [spatialrt.com](https://spatialrt.com), the project site of SpatialRT: the landing page, the documentation and the blog.
+The source of [https://spatialrt.com](https://spatialrt.com), the project site of SpatialRT: the landing page, the documentation and the blog.
 
 SpatialRT is a pure-CUDA rendering engine that decouples photorealistic rendering from physics for embodied AI.
 
