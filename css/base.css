@@ -399,4 +399,10 @@ body{--accd:var(--acc)}.hud,.wall-cap,.cmp-tag,.cmp-live,.rast figcaption,.fp-ch
   .kpick span{display:none}
   .codex pre{line-height:1.6;padding:14px 0}.codex .ln{white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 14px;gap:10px}.code-run{padding:12px 14px;flex-wrap:wrap}.code-pick{padding:10px 14px}
 }
+/* breaking news hero pill */
+.h-news{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--bg2)),var(--bg2));font-size:13px;line-height:1.45;color:var(--ink);transition:border-color .2s,transform .2s;max-width:100%}
+.h-news:hover{border-color:var(--acc);transform:translateY(-1px)}
+.h-news b{font:700 10.5px/1 var(--f-m);letter-spacing:.08em;color:var(--onacc);background:var(--acc);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.h-news span{color:var(--sub);flex:1 1 240px}
+.h-news em{font:600 12.5px var(--f-m);font-style:normal;color:var(--acc);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}

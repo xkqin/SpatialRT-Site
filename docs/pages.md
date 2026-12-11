@@ -750,11 +750,12 @@ SpatialRT runs on NVIDIA GPUs today, with or without ray-tracing cores. The kern
 | :--- | :--- | :--- |
 | NVIDIA A800 80 GB (`sm_80`) | <span class="st m">measured</span> | 65,535 worlds on one card: 543,764 FPS at 80 x 80 with a static scene and distance field (11.52 GiB), 220,075 FPS at 128 x 128 with 11 moving robot links (28.60 GiB); 892.7K FPS on 48 cards at 97.4 % weak scaling |
 | NVIDIA RTX 4090 24 GB (`sm_89`) | <span class="st m">measured</span> | 1,007,072 FPS at 80 x 80 with 65,535 worlds, static scene, in 5.02 GiB; 405,913 FPS at 128 x 128 with 8,192 worlds and 11 moving links, in 3.84 GiB |
+| Huawei Ascend 910B2 64 GB (`dav-c220-vec`) | <span class="st m">measured</span> | standalone pure-AscendC backend ([`ascend_npu/`](https://github.com/xkqin/SpatialRT/tree/main/ascend_npu), CANN 8.5.2, 48 AIV vector cores, 0 TMU / 0 RT): 2,050,669 FPS Mode-A static (87.55 dB PSNR vs A800), 21,531 FPS Mode-B 360 LightField + 12-link robot + shadow across 65,535 worlds (62.96 dB), plus 1080p SSAA & 720p S=1024 Ultra-HD rendering. See the [Ascend NPU blog](../blog/ascend-npu/) |
 | NVIDIA A100, H100, H800 | <span class="st s">supported</span> | headless data-centre cards, named in the paper where the two-line adapter skips the Vulkan display stack that fails on them; no numbers printed |
 | AMD (ROCm, HIP) | <span class="st o">wanted</span> | no port yet |
 | Intel (oneAPI, SYCL) | <span class="st o">wanted</span> | no port yet |
 | Apple silicon (Metal) | <span class="st o">wanted</span> | no port yet |
-| China-made GPUs and AI chips | <span class="st o">wanted</span> | Huawei Ascend, Hygon DCU, Cambricon MLU, Moore Threads, MetaX, Biren, Iluvatar CoreX, Enflame, Baidu Kunlun, Sophgo: none has been tried yet |
+| More China-made GPUs and AI chips | <span class="st o">wanted</span> | Huawei Ascend 910B/910C is now live in `ascend_npu/`; Hygon DCU, Cambricon MLU, Moore Threads, MetaX, Biren, Iluvatar CoreX, Enflame, Baidu Kunlun, Sophgo remain open slots |
 
 Release builds target `sm_80`, `sm_86`, `sm_89` and `sm_90`, and the JIT path builds for whatever NVIDIA GPU it finds. Only the A800 and the RTX 4090 have published numbers.
 
@@ -870,8 +871,8 @@ python benchmarks/benchmark_esdf_ray.py
 
 <!-- page: porting | Porting to another GPU -->
 
-!!! warning "Status: wanted"
-    No port to a non-NVIDIA GPU exists yet. This page describes what a port has to carry, for anyone who wants to start one.
+!!! tip "First non-NVIDIA port live: Huawei Ascend 910B / 910C (`ascend_npu/`)"
+    SpatialRT now runs natively on **Huawei Ascend 910B2 / 910C** NPUs via pure **Ascend C** (`CANN 8.x`, 48 DaVinci AIV vector cores, hand-crafted 256-lane SIMD software TMU) in [`ascend_npu/`](https://github.com/xkqin/SpatialRT/tree/main/ascend_npu), reaching **2,050,669 FPS** Mode-A static (`87.55 dB` PSNR vs A800), **21,531 FPS** Mode-B 360° LightField + 12-link robot + shadow (`62.96 dB`), and **1080p Ultra-HD** across 65,535 worlds. Read the [engineering deep dive & open AIV ∥ AIC RL claim](../blog/ascend-npu/) and follow the same C contract below to port additional chips!
 
 SplitSpace is four compute kernels behind a small C interface: tensors in, tensors out. It calls no graphics API and needs no ray-tracing hardware, so a port moves compute code to another toolchain and changes nothing above it.
 

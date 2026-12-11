@@ -372,7 +372,8 @@ function blind(root) {
 }
 
 // ------------------------------------------------------------------------------------------------ heroes
-const heroText = (a = T.h1a, b = T.h1b) => `<p class="eye"><span>${T.name}</span></p><h1><span>${a}</span> <span class="grad">${b}</span></h1><p class="lead">${T.lead}</p>`;
+const newsBanner = () => T.news ? `<a class="h-news" href="${T.news.href}"><b>${T.news.tag}</b><span>${T.news.text}</span><em>${T.news.cta}</em></a>` : '';
+const heroText = (a = T.h1a, b = T.h1b) => `${newsBanner()}<p class="eye"><span>${T.name}</span></p><h1><span>${a}</span> <span class="grad">${b}</span></h1><p class="lead">${T.lead}</p>`;
 
 const HERO = {
   keynote() { no = 0; return S.wall({pin: true, hero: `<div class="kh">${heroText()}${stats()}${cta()}<p class="scrollcue"><i></i>scroll to dive into 8,192 cameras</p></div>`}); },
