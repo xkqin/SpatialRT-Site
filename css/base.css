@@ -218,7 +218,13 @@ a.hp-c:hover{border-color:var(--acc);transform:translateY(-2px)}
 .hp-c>svg{width:20px;height:20px;color:var(--sub);transition:transform .2s,color .2s}a.hp-c:hover>svg{transform:translateX(4px);color:var(--acc)}
 .hp-c em{padding:5px 10px;border:1px solid var(--line);border-radius:999px;font:400 10.5px var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-style:normal}
 .hp-n{margin-top:14px;font-size:13px;color:var(--dim)}
+.hp-qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:6px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));border-radius:var(--r);background:var(--bg)}
+.hp-qr-img{display:block;width:136px;height:136px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+.hp-qr-img:hover{transform:scale(1.04)}
+.hp-qr-img img{display:block;width:100%;height:100%;object-fit:contain;border-radius:6px}
+.hp-qr-t{display:grid;gap:6px}.hp-qr-t b{font:600 16.5px/1.25 var(--f-d);color:var(--ink)}.hp-qr-t span{font-size:14px;color:var(--acc);font-weight:600}.hp-qr-t small{font-size:12.5px;line-height:1.45;color:var(--sub)}
 @media (max-width:900px){.hp{grid-template-columns:1fr}}
+@media (max-width:520px){.hp-qr{grid-template-columns:1fr;justify-items:center;text-align:center}}
 @media (max-width:480px){.hp-c{gap:14px;padding:16px}.hp-i{width:44px;height:44px}.hp-i svg{width:22px;height:22px}}
 
 /* operator */
@@ -400,7 +406,11 @@ body{--accd:var(--acc)}.hud,.wall-cap,.cmp-tag,.cmp-live,.rast figcaption,.fp-ch
   .codex pre{line-height:1.6;padding:14px 0}.codex .ln{white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 14px;gap:10px}.code-run{padding:12px 14px;flex-wrap:wrap}.code-pick{padding:10px 14px}
 }
 /* breaking news hero pill */
-.h-news{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 14px;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--bg2)),var(--bg2));font-size:13px;line-height:1.45;color:var(--ink);transition:border-color .2s,transform .2s;max-width:100%}
+.h-news-list{display:grid;gap:8px;margin:0 0 10px}
+.h-news{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--bg2)),var(--bg2));font-size:13px;line-height:1.45;color:var(--ink);transition:border-color .2s,transform .2s;max-width:100%}
+.h-news.comm{border-color:color-mix(in srgb,var(--acc2) 48%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc2) 11%,var(--bg2)),var(--bg2))}
+.h-news.comm b{background:var(--acc2);color:var(--onacc)}
+.h-news.comm em{color:var(--acc2)}
 .h-news:hover{border-color:var(--acc);transform:translateY(-1px)}
 .h-news b{font:700 10.5px/1 var(--f-m);letter-spacing:.08em;color:var(--onacc);background:var(--acc);padding:4px 8px;border-radius:999px;white-space:nowrap}
 .h-news span{color:var(--sub);flex:1 1 240px}

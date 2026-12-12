@@ -27,6 +27,8 @@ const ICON = {
   docs: ICO('<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/>'),
   forum: ICO('<path d="M3 4.5h12v8.5H8l-5 4z"/><path d="M15 8.5h6v8.5l-4-3h-6v-1"/>'),
   issue: ICO('<path d="M8 10a4 4 0 0 1 8 0v4a4 4 0 0 1-8 0z"/><path d="M12 10v8M4 13h4M16 13h4M5 7.5l3 2M19 7.5l-3 2M5 19l3-2M19 19l-3-2M10 6.5 9 4.5M14 6.5l1-2"/>'),
+  discord: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09-.01-.02-.04-.03-.07-.03-1.5.26-2.93.71-4.27 1.33-.01 0-.02.01-.03.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.02.06.03.09.02 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12z"/></svg>',
+  wechat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.7 4C4.45 4 1 6.89 1 10.45c0 1.95 1.04 3.7 2.68 4.88l-.68 2.12 2.41-1.22c1.03.31 2.14.48 3.29.48.27 0 .54-.01.8-.03-.18-.57-.28-1.17-.28-1.8 0-3.36 3.19-6.08 7.13-6.08.22 0 .44.01.66.03C16.29 6.08 12.83 4 8.7 4zm-2.6 3.9a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zm5.2 0a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1zm5.05 2.35c-3.45 0-6.25 2.35-6.25 5.25s2.8 5.25 6.25 5.25c.92 0 1.8-.17 2.6-.47l2.03 1.02-.57-1.78c1.36-.99 2.19-2.43 2.19-4.02 0-2.9-2.8-5.25-6.25-5.25zm-2.15 3.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm4.3 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8z"/></svg>',
   arrow: ICO('<path d="M5 12h14M13 6l6 6-6 6"/>'),
 };
 
@@ -45,7 +47,7 @@ const HF = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="hf-cut">
 const GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 // links that leave the site open in a new tab
 const out = (href, inner, cls = 'btn ghost', label = '') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener"${label ? ` title="${label}" aria-label="${label}"` : ''}>${inner}</a>`;
-const cta = () => `<div class="cta"><a class="btn pri" href="#film">${PLAY}Watch the film</a>${out(LINKS.paper, 'Paper')}${out(LINKS.code, 'Code')}<a class="btn ghost" href="docs/">Docs</a></div>`;
+const cta = () => `<div class="cta"><a class="btn pri" href="#film">${PLAY}Watch the film</a>${out(LINKS.paper, 'Paper')}${out(LINKS.code, 'Code')}<a class="btn ghost" href="docs/">Docs</a>${out(LINKS.discord, `${ICON.discord}Discord`)}<a class="btn ghost" href="#help">${ICON.wechat}WeChat · 微信群</a></div>`;
 
 // ------------------------------------------------------------------------------------------------ sections
 const S = {
@@ -105,19 +107,22 @@ const S = {
       <p class="jn-foot" data-rv><span>${c.foot}</span>${out(LINKS.contribute, c.btn)}</p>`);
   },
 
-  // where to ask: the docs and the issues now, discussions once they open
+  // where to ask & join the community (Discord + WeChat QR + Docs + Issues)
   help() {
     const c = T.help;
     const card = (l) => {
+      const ext = /^https?:|\.png(\?|$)/.test(l.href || '');
       const inner = `<i class="hp-i">${ICON[l.ico]}</i><span class="hp-t"><b>${l.t}</b><span>${l.d}</span></span>${l.href ? ICON.arrow : '<em>soon</em>'}`;
-      return `<li>${l.href ? `<a class="hp-c" href="${l.href}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<span class="hp-c off">${inner}</span>`}</li>`;
+      return `<li>${l.href ? `<a class="hp-c" href="${l.href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${inner}</a>` : `<span class="hp-c off">${inner}</span>`}</li>`;
     };
+    const qrBox = c.qr ? `<div class="hp-qr"><a class="hp-qr-img" href="${c.qr.src}" target="_blank" rel="noopener" title="${c.qr.t}"><img src="${c.qr.src}" alt="${c.qr.t}" loading="lazy"></a><div class="hp-qr-t"><b>${c.qr.t}</b><span>${c.qr.d}</span><small>${c.qr.sub}</small></div></div>` : '';
     return sec('help', `<div class="hp" data-rv>
       <div class="hp-l">
         <p class="hp-pill"><i></i>${c.pill}</p>
         <h2>${c.h}<span>${c.h2}</span></h2>
         <p class="lead">${c.lead}</p>
         <ul class="hp-f">${c.feats.map(([k, t]) => `<li>${ICON[k]}<span>${t}</span></li>`).join('')}</ul>
+        ${qrBox}
       </div>
       <div class="hp-r"><ul>${c.links.map(card).join('')}</ul><p class="hp-n">${c.note}</p></div>
     </div>`);
@@ -372,7 +377,8 @@ function blind(root) {
 }
 
 // ------------------------------------------------------------------------------------------------ heroes
-const newsBanner = () => T.news ? `<a class="h-news" href="${T.news.href}"><b>${T.news.tag}</b><span>${T.news.text}</span><em>${T.news.cta}</em></a>` : '';
+const newsPill = (n, cls = '') => n ? `<a class="h-news${cls ? ` ${cls}` : ''}" href="${n.href}"${/^https?:/.test(n.href) ? ' target="_blank" rel="noopener"' : ''}><b>${n.tag}</b><span>${n.text}</span><em>${n.cta}</em></a>` : '';
+const newsBanner = () => (T.news || T.communityNews) ? `<div class="h-news-list">${newsPill(T.news)}${newsPill(T.communityNews, 'comm')}</div>` : '';
 const heroText = (a = T.h1a, b = T.h1b) => `${newsBanner()}<p class="eye"><span>${T.name}</span></p><h1><span>${a}</span> <span class="grad">${b}</span></h1><p class="lead">${T.lead}</p>`;
 
 const HERO = {
@@ -471,12 +477,12 @@ const ORDER = {
   bento: ['proof', 'wall', 'capsule', 'operator', 'compat', 'join', 'speed', 'world', 'rooms', 'rl', 'code', 'bottleneck', 'help'],
 };
 const app = $('#app');
-app.before(el(`<nav class="nav"><a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><div class="nav-l">${T.nav.map(([href, n]) => `<a href="${href}">${n}</a>`).join('')}<span class="nav-ic">${out(LINKS.paper, DOC, 'nav-i', 'Paper on arXiv')}${out(LINKS.hf, HF, 'nav-i', 'Paper page on Hugging Face')}${out(LINKS.code, GH, 'nav-i', 'Code on GitHub')}</span></div></nav>`));
+app.before(el(`<nav class="nav"><a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><div class="nav-l">${T.nav.map(([href, n]) => `<a href="${href}">${n}</a>`).join('')}<span class="nav-ic">${out(LINKS.paper, DOC, 'nav-i', 'Paper on arXiv')}${out(LINKS.hf, HF, 'nav-i', 'Paper page on Hugging Face')}${out(LINKS.code, GH, 'nav-i', 'Code on GitHub')}${out(LINKS.discord, ICON.discord, 'nav-i', 'Join Discord')}<a class="nav-i" href="#help" title="WeChat Group / 微信技术交流群" aria-label="WeChat Group / 微信技术交流群">${ICON.wechat}</a></span></div></nav>`));
 app.append(HERO[C.id]());
 for (const id of ORDER[C.id]) app.append(id === 'wall' ? S.wall(C.id === 'metro' ? {pin: true} : {}) : S[id]());
 app.after(el(`<footer class="ft"><div class="wrap">
   <a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><p class="ft-line">${T.foot.line}</p>
-  <p class="ft-pills"><a class="btn ghost" href="#film">Film</a><a class="btn ghost" href="docs/">Docs</a><a class="btn ghost" href="blog/">Blog</a>${out(LINKS.paper, 'Paper')}${out(LINKS.hf, 'Hugging Face')}${out(LINKS.code, 'Code')}</p>
+  <p class="ft-pills"><a class="btn ghost" href="#film">Film</a><a class="btn ghost" href="docs/">Docs</a><a class="btn ghost" href="blog/">Blog</a>${out(LINKS.paper, 'Paper')}${out(LINKS.hf, 'Hugging Face')}${out(LINKS.code, 'Code')}${out(LINKS.discord, 'Discord')}<a class="btn ghost" href="#help">WeChat · 微信群</a></p>
   <p class="ft-o">${T.orgs.join('<i></i>')}</p><p class="ft-c">${FILM.music}</p>
 </div></footer>`));
 // colourway picker (part of the bid; every swatch recolours the page at once)

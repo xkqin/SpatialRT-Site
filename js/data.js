@@ -15,6 +15,8 @@ export const LINKS = {
   code: 'https://github.com/xkqin/SpatialRT',
   issues: 'https://github.com/xkqin/SpatialRT/issues',
   contribute: 'https://github.com/xkqin/SpatialRT/blob/main/.github/CONTRIBUTING.md',
+  discord: 'https://discord.gg/b6hfTtGtDU',
+  wechatQr: 'media/img/wechat_qr.png?v=1',
 };
 
 export const FILM = {
@@ -96,6 +98,12 @@ export const T = {
     text: 'Huawei Ascend 910B/910C NPU native backend released (2.05M FPS, 1080p Ultra-HD, 0 TMU/RT) — Could AIV || AIC core decoupling beat NVIDIA in Embodied RL?',
     cta: 'Read blog & verify →',
     href: 'blog/ascend-npu/',
+  },
+  communityNews: {
+    tag: 'COMMUNITY · 社区开放',
+    text: 'Official Discord & 微信技术交流群 are now live — chat directly with the SpatialRT authors & contributors!',
+    cta: 'Discord & 扫码进群 →',
+    href: '#help',
   },
   lead: 'SplitSpace is a 405 KiB pure-CUDA (& native Ascend C) operator that decouples rendering from physics. One read-only copy of the static world serves every environment on the GPU or NPU: 65,535 photoreal worlds and up to 2.05M frames per second on one card, with no OpenGL, no Vulkan, no ray-tracing cores and no game engine in the loop.',
   stats: [
@@ -209,19 +217,25 @@ export const T = {
     btn: 'Contribute',
   },
 
-  // Where to ask. The docs and Issues are live; a channel with no address yet reads "soon".
-  // Give a channel an href once it exists.
+  // Where to ask & join the community (EN + 中文).
   help: {
-    pill: 'Open to everyone',
-    h: 'Questions?', h2: 'Ask the team that built it.',
-    lead: 'From your first capsule bake to a run on 48 GPUs: bring the question, the log, or the adapter that half works. Small questions are welcome too.',
-    feats: [['chat', 'Answered by the team behind SplitSpace'], ['people', 'Bug reports, ideas and ports welcome']],
+    pill: 'Community · 加入官方技术社区',
+    h: 'Join the community.', h2: 'Discord & 微信技术交流群.',
+    lead: 'From your first Scene Capsule bake to Ascend NPU / GPU ports and 48-GPU Embodied VLA / RL runs: connect directly with the SpatialRT authors and contributors. 欢迎加入 Discord 或微信扫码进入技术交流群，与作者团队实时交流答疑。',
+    feats: [['chat', 'Direct Q&A with the SpatialRT authors · 作者团队实时答疑'], ['people', 'Adapters, GPU/NPU ports & RL benchmarks · 算子移植与训练交流']],
+    qr: {
+      src: 'media/img/wechat_qr.png?v=1',
+      t: 'WeChat Group · 微信技术交流群',
+      d: 'Scan with WeChat to join · 打开微信扫码即刻进群',
+      sub: 'If the group hits 200 members or the QR expires, ping us on Discord or GitHub Issues · 若满员或过期请通过 Discord / Issue 提醒更新',
+    },
     links: [
-      {ico: 'docs', t: 'Documentation', d: 'Install, quickstart, simulator adapters, API', href: 'docs/'},
-      {ico: 'forum', t: 'Discussions', d: 'Questions, ideas, show and tell'},
-      {ico: 'issue', t: 'Issues', d: 'Bug reports and feature requests', href: LINKS.issues},
+      {ico: 'discord', t: 'Discord Community', d: 'Real-time global Q&A, simulator adapters & GPU/NPU ports · 国际技术交流社区', href: 'https://discord.gg/b6hfTtGtDU'},
+      {ico: 'wechat', t: 'WeChat Group · 微信技术交流群', d: 'Scan the QR code on the left (or tap to open full-size QR) · 点击查看高清群二维码', href: 'media/img/wechat_qr.png?v=1'},
+      {ico: 'docs', t: 'Documentation · 使用文档', d: 'Install, quickstart, simulator adapters, API', href: 'docs/'},
+      {ico: 'issue', t: 'GitHub Issues', d: 'Bug reports, feature requests & verification PRs', href: LINKS.issues},
     ],
-    note: 'Until Discussions open, questions are welcome in Issues too.',
+    note: 'Discord: discord.gg/b6hfTtGtDU · 微信群与 Discord 中英文讨论均欢迎！',
   },
 
   operator: {
@@ -391,8 +405,8 @@ export const T = {
   foot: {
     line: 'SpatialRT. Rendering as a tensor operation.',
   },
-  // the bar at the top: two pages of the site, then the paper and the code as icons
-  nav: [['docs/', 'Docs'], ['blog/', 'Blog']],
+  // the bar at the top: pages of the site + community jump, then external icons
+  nav: [['docs/', 'Docs'], ['blog/', 'Blog'], ['#help', 'Community · 社区']],
 };
 
 export const CONCEPTS = [

@@ -3,7 +3,7 @@
 
 <!-- page: index | SpatialRT documentation | Home -->
 
-<div class="hero"><span class="mark-slot"></span><h1 class="hero-t">Spatial<b>RT</b></h1><p class="hero-s">Photorealistic RGB-D for embodied AI, with physics and rendering decoupled. 65,535 worlds and a million frames per second on one GPU, and no graphics pipeline.</p><p class="hero-b"><a class="b pri" href="?p=quickstart">Quickstart</a><a class="b" href="?p=installation">Installation</a><a class="b" href="../">Project site</a></p></div>
+<div class="hero"><span class="mark-slot"></span><h1 class="hero-t">Spatial<b>RT</b></h1><p class="hero-s">Photorealistic RGB-D for embodied AI, with physics and rendering decoupled. 65,535 worlds and a million frames per second on one GPU, and no graphics pipeline.</p><p class="hero-b"><a class="b pri" href="?p=quickstart">Quickstart</a><a class="b" href="?p=installation">Installation</a><a class="b" href="https://discord.gg/b6hfTtGtDU" target="_blank" rel="noopener">Discord</a><a class="b" href="?p=help">WeChat · 微信群</a><a class="b" href="../">Project site</a></p></div>
 
 SpatialRT renders the cameras of robot and drone learning without a renderer. The part of a world that never moves is baked once into a **Scene Capsule**: 360-degree colour and metric depth at a set of probe points, plus an exact distance field. The part that moves (arms, objects, other agents) stays live geometry. Every step, one CUDA operator, **SplitSpace**, reads the capsule and the pose tensor your physics engine already holds, and writes RGB-D for every camera of every world straight into a PyTorch tensor.
 
@@ -1231,15 +1231,27 @@ Apache 2.0. New source files start with:
 
 <p class="ack" id="thanks">We thank everyone who helped with this project: the IPEC team at Shanghai AI Lab, as well as Yuqi Meng, Maohua Xu and others.</p>
 
-<!-- page: help | Getting help -->
+<!-- page: help | Community & getting help | Community & help -->
 
-Questions are welcome, small ones too: about a first capsule bake, a run on 48 GPUs, or an adapter that half works.
+Connect directly with the SpatialRT authors and contributors on **Discord** or in our **WeChat Group (微信技术交流群)**. Questions of any size — from your first Scene Capsule bake to Huawei Ascend NPU / GPU kernel ports and 48-GPU Embodied RL runs — are warmly welcome!
 
-| Where | For | Status |
+| Channel | For | Status |
 | :--- | :--- | :--- |
-| These docs | install, quickstart, adapters, API | live |
-| [Issues](https://github.com/xkqin/SpatialRT/issues) | bug reports, feature requests and questions | live |
-| Discussions | questions, ideas, show and tell | soon; until then, ask in Issues |
+| [**Discord (`discord.gg/b6hfTtGtDU`)**](https://discord.gg/b6hfTtGtDU) | Real-time global Q&A, simulator adapters, GPU/NPU ports & Embodied RL (国际技术社区) | **live** |
+| **WeChat Group (微信技术交流群)** | Scan the QR code below with WeChat to join (微信扫码进群与作者实时交流) | **live** |
+| These docs | Install, quickstart, simulator adapters, API | **live** |
+| [GitHub Issues](https://github.com/xkqin/SpatialRT/issues) | Bug reports, feature requests and verification PRs | **live** |
+
+## Join WeChat Group & Discord (加入微信交流群与 Discord)
+
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:18px 22px;border:1px solid rgba(140,155,175,.28);border-radius:16px;margin:16px 0">
+  <a href="../media/img/wechat_qr.png?v=1" target="_blank" rel="noopener" style="display:block;padding:8px;background:#fff;border-radius:12px;flex:none"><img src="../media/img/wechat_qr.png?v=1" alt="SpatialRT WeChat Group QR Code" width="148" height="148" style="display:block;border-radius:6px"></a>
+  <div style="flex:1 1 240px">
+    <p style="margin:0 0 8px;font-weight:700;font-size:16px">🟢 WeChat Group · SpatialRT 微信技术交流群</p>
+    <p style="margin:0 0 10px;font-size:14px;opacity:.86">Scan with WeChat to join the official group.<br>打开微信扫码即可进群交流（若群满 200 人或二维码过期，请通过 Discord 或 GitHub Issue 提醒我们更新）。</p>
+    <p style="margin:0"><a class="b pri" href="https://discord.gg/b6hfTtGtDU" target="_blank" rel="noopener">💬 Join Discord (discord.gg/b6hfTtGtDU)</a></p>
+  </div>
+</div>
 
 ## A good bug report
 

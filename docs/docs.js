@@ -1,6 +1,6 @@
 // SpatialRT docs. One page shell; every page lives in pages.md and is rendered here.
 // To change a page, edit pages.md and raise V (and the ?v= in index.html when this file or docs.css change).
-const V = '9';
+const V = '10';
 const VERSION = '0.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -330,7 +330,7 @@ function shell() {
     <a class="dh-logo" href="./">${MARK}<span>Spatial<b>RT</b><em>Docs</em></span></a>
     <span class="dh-ver">v${VERSION}</span>
     <div class="dh-search">${I.search}<input type="text" enterkeyhint="search" placeholder="Search" aria-label="Search the docs" autocomplete="off" spellcheck="false"><kbd>/</kbd><div class="dh-res"></div></div>
-    <nav class="dh-links"><a href="../">Project site</a><a href="../blog/">Blog</a><a href="https://arxiv.org/abs/2612.14607" target="_blank" rel="noopener">Paper</a><a href="https://github.com/xkqin/SpatialRT" target="_blank" rel="noopener">Code</a></nav>
+    <nav class="dh-links"><a href="../">Project site</a><a href="../blog/">Blog</a><a href="https://discord.gg/b6hfTtGtDU" target="_blank" rel="noopener">Discord</a><a href="?p=help">WeChat / 社区</a><a href="https://arxiv.org/abs/2612.14607" target="_blank" rel="noopener">Paper</a><a href="https://github.com/xkqin/SpatialRT" target="_blank" rel="noopener">Code</a></nav>
     <button class="dh-ib dh-theme" type="button" aria-label="Light or dark">${I.sun}${I.moon}</button>
   </header>
   <nav class="dt">${TABS.map((t) => `<a href="${href(t.groups[0].p[0])}" data-tab="${t.id}">${t.t}</a>`).join('')}</nav>
@@ -344,7 +344,7 @@ function prevNext(id) {
   const one = (x, cls, lab) => (x && PAGES.has(x) ? `<a class="${cls}" href="${href(x)}"><small>${lab}</small><b>${esc(PAGES.get(x).nav)}</b></a>` : '');
   return `<nav class="dpn">${one(ORDER[k - 1], 'pv', 'Previous')}${one(ORDER[k + 1], 'nx', 'Next')}</nav>`;
 }
-const FOOT = `<footer class="dfoot"><span>SpatialRT docs for version ${VERSION}. Every measurement on these pages comes from the SpatialRT paper.</span><span><a href="?p=help">Get help</a><a href="../blog/">Blog</a><a href="../">Project site</a></span></footer>`;
+const FOOT = `<footer class="dfoot"><span>SpatialRT docs for version ${VERSION}. Every measurement on these pages comes from the SpatialRT paper.</span><span><a href="https://discord.gg/b6hfTtGtDU" target="_blank" rel="noopener">Discord</a><a href="?p=help">WeChat · 微信群</a><a href="../blog/">Blog</a><a href="../">Project site</a></span></footer>`;
 
 function render(id) {
   shown = id;
