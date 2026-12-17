@@ -1,7 +1,7 @@
 // SpatialRT site: builds one page for a concept and a colourway.
 //   index.html  the site itself: the chosen concept and colourway are fixed on its <html> element (data-c, data-k, data-final)
 //   page.html   the bid wall's pages: concept and colourway come from the query (?c= and ?k=), with the colourway picker
-import {T, M, FILM, CONCEPTS, LINKS} from './data.js?v=16';
+import {T, M, FILM, CONCEPTS, LINKS} from './data.js?v=17';
 import * as fx from './fx.js';
 import {player} from './player.js';
 const {$, $$, el, fmt, LITE, QS, clamp, ease} = fx;
