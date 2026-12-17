@@ -1,7 +1,7 @@
 // SpatialRT site: builds one page for a concept and a colourway.
 //   index.html  the site itself: the chosen concept and colourway are fixed on its <html> element (data-c, data-k, data-final)
 //   page.html   the bid wall's pages: concept and colourway come from the query (?c= and ?k=), with the colourway picker
-import {T, M, FILM, CONCEPTS, LINKS} from './data.js';
+import {T, M, FILM, CONCEPTS, LINKS} from './data.js?v=16';
 import * as fx from './fx.js';
 import {player} from './player.js';
 const {$, $$, el, fmt, LITE, QS, clamp, ease} = fx;
@@ -51,6 +51,20 @@ const cta = () => `<div class="cta"><a class="btn pri" href="#film">${PLAY}Watch
 
 // ------------------------------------------------------------------------------------------------ sections
 const S = {
+  updates() {
+    const u = T.updates;
+    const lnk = (l) => `<a class="up-a" href="${l.href}"${/^https?:/.test(l.href) ? ' target="_blank" rel="noopener"' : ''}>${l.t} &rarr;</a>`;
+    return sec('updates', `${head(u)}
+      <ul class="up-list" data-rv>${u.items.map((it) => `<li class="up-card${it.hi ? ' hi' : ''}">
+        <p class="up-tag">${it.tag}</p>
+        <h3>${it.title}</h3>
+        ${it.titleZh ? `<p class="up-zh-t">${it.titleZh}</p>` : ''}
+        <p class="up-b">${it.body}</p>
+        ${it.bodyZh ? `<p class="up-b zh">${it.bodyZh}</p>` : ''}
+        <div class="up-links">${it.links.map(lnk).join('')}</div>
+      </li>`).join('')}</ul>`);
+  },
+
   bottleneck() {
     const b = T.bottleneck;
     return sec('bottleneck', `${head(b)}
@@ -468,13 +482,13 @@ const HERO = {
 
 // ------------------------------------------------------------------------------------------------ assemble
 const ORDER = {
-  keynote: ['bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
-  operator: ['bottleneck', 'operator', 'capsule', 'compat', 'join', 'proof', 'wall', 'speed', 'code', 'world', 'rooms', 'rl', 'film', 'help'],
-  field: ['capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
-  blueprint: ['bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
-  metro: ['world', 'rooms', 'bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'rl', 'code', 'film', 'help'],
+  keynote: ['updates', 'bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
+  operator: ['updates', 'bottleneck', 'operator', 'capsule', 'compat', 'join', 'proof', 'wall', 'speed', 'code', 'world', 'rooms', 'rl', 'film', 'help'],
+  field: ['updates', 'capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
+  blueprint: ['updates', 'bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'world', 'rooms', 'rl', 'code', 'film', 'help'],
+  metro: ['updates', 'world', 'rooms', 'bottleneck', 'capsule', 'operator', 'compat', 'join', 'proof', 'wall', 'speed', 'rl', 'code', 'film', 'help'],
   // the film is in the bento hero itself
-  bento: ['proof', 'wall', 'capsule', 'operator', 'compat', 'join', 'speed', 'world', 'rooms', 'rl', 'code', 'bottleneck', 'help'],
+  bento: ['updates', 'proof', 'wall', 'capsule', 'operator', 'compat', 'join', 'speed', 'world', 'rooms', 'rl', 'code', 'bottleneck', 'help'],
 };
 const app = $('#app');
 app.before(el(`<nav class="nav"><a class="logo" href="#top">${MARK}<span>Spatial<b>RT</b></span></a><div class="nav-l">${T.nav.map(([href, n]) => `<a href="${href}">${n}</a>`).join('')}<span class="nav-ic">${out(LINKS.paper, DOC, 'nav-i', 'Paper on arXiv')}${out(LINKS.hf, HF, 'nav-i', 'Paper page on Hugging Face')}${out(LINKS.code, GH, 'nav-i', 'Code on GitHub')}${out(LINKS.discord, ICON.discord, 'nav-i', 'Join Discord')}<a class="nav-i" href="#help" title="WeChat Group / 微信技术交流群" aria-label="WeChat Group / 微信技术交流群">${ICON.wechat}</a></span></div></nav>`));

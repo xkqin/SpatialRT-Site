@@ -405,6 +405,21 @@ body{--accd:var(--acc)}.hud,.wall-cap,.cmp-tag,.cmp-live,.rast figcaption,.fp-ch
   .kpick span{display:none}
   .codex pre{line-height:1.6;padding:14px 0}.codex .ln{white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 14px;gap:10px}.code-run{padding:12px 14px;flex-wrap:wrap}.code-pick{padding:10px 14px}
 }
+/* latest news & guides section */
+.up-list{display:grid;gap:16px}
+.up-card{display:grid;gap:10px;padding:24px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);transition:border-color .2s,transform .2s}
+.up-card.hi{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 7%,var(--bg2)),var(--bg2))}
+.up-card:hover{border-color:var(--acc);transform:translateY(-2px)}
+.up-tag{justify-self:start;font:700 11px/1 var(--f-m);letter-spacing:.08em;text-transform:uppercase;color:var(--onacc);background:var(--acc);padding:5px 10px;border-radius:999px}
+.up-card:not(.hi) .up-tag{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.up-card h3{font:650 clamp(18px,1.8vw,22px)/1.28 var(--f-d);letter-spacing:-.01em;color:var(--ink)}
+.up-zh-t{font:600 15.5px/1.35 var(--f-u);color:var(--acc);margin-top:-4px}
+.up-b{font-size:14.5px;line-height:1.58;color:var(--sub)}
+.up-b.zh{font-size:14px;color:var(--dim);padding-top:2px;border-top:1px dashed var(--line)}
+.up-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.up-a{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font:600 12.5px var(--f-m);color:var(--ink);transition:border-color .2s,color .2s,background .2s}
+.up-a:hover{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
+@media (max-width:640px){.up-card{padding:18px 18px}}
 /* breaking news hero pill */
 .h-news-list{display:grid;gap:8px;margin:0 0 10px}
 .h-news{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 52%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,var(--bg2)),var(--bg2));font-size:13px;line-height:1.45;color:var(--ink);transition:border-color .2s,transform .2s;max-width:100%}

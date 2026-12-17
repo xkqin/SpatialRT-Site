@@ -1,6 +1,6 @@
 // SpatialRT docs. One page shell; every page lives in pages.md and is rendered here.
 // To change a page, edit pages.md and raise V (and the ?v= in index.html when this file or docs.css change).
-const V = '11';
+const V = '12';
 const VERSION = '0.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -26,8 +26,8 @@ const ADI = {
 const TABS = [
   {id: 'home', t: 'Home', groups: [{t: '', p: ['index']}]},
   {id: 'start', t: 'Getting started', groups: [{t: '', p: ['installation', 'quickstart', 'two-lines']}]},
-  {id: 'guide', t: 'User guide', groups: [{t: 'Simulators', p: ['adapters', 'multi-agent']}, {t: 'Scenes', p: ['capsules', 'spatial']}, {t: 'Worlds', p: ['spatialworld', 'mutator', 'bench']}]},
-  {id: 'hw', t: 'Hardware', groups: [{t: '', p: ['hardware', 'performance', 'porting']}]},
+  {id: 'guide', t: 'User guide', groups: [{t: 'Simulators', p: ['adapters', 'multi-agent']}, {t: 'Scenes', p: ['capsules', 'baking-guide', 'baking-guide-zh', 'spatial']}, {t: 'Worlds', p: ['spatialworld', 'mutator', 'bench']}]},
+  {id: 'hw', t: 'Hardware', groups: [{t: '', p: ['hardware', 'performance', 'porting', 'qualification', 'qualification-zh']}]},
   {id: 'design', t: 'Design', groups: [{t: '', p: ['architecture', 'operator']}]},
   {id: 'api', t: 'API reference', groups: [{t: '', p: ['api', 'cli', 'env']}]},
   {id: 'community', t: 'Community', groups: [{t: '', p: ['contributing', 'help', 'faq']}]},
@@ -52,7 +52,13 @@ function parsePages(src) {
 
 // ---------- markdown ----------
 const RESERVED = ['docs', 'top'];
-const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-') || 'section';
+const PAIRS = {
+  'baking-guide': {zh: 'baking-guide-zh', en: 'baking-guide'},
+  'baking-guide-zh': {zh: 'baking-guide-zh', en: 'baking-guide'},
+  qualification: {zh: 'qualification-zh', en: 'qualification'},
+  'qualification-zh': {zh: 'qualification-zh', en: 'qualification'},
+};
+const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9\u4e00-\u9fff\s-]/g, '').trim().replace(/\s+/g, '-').replace(/-+/g, '-') || 'section';
 function uniq(set, id) {
   let k = id, n = 2;
   while (set.has(k)) k = `${id}-${n++}`;
@@ -362,7 +368,9 @@ function render(id) {
   }
   const ctx = {ids: new Set(RESERVED), toc: []};
   const body = renderMd(p.md, ctx).replace(/<span class="mark-slot"><\/span>/g, MARK);
-  const head = /^<div class="hero"/.test(p.md) ? '' : `<p class="eye">${esc(tab ? tab.t : 'SpatialRT')}</p><h1>${inline(p.t)}</h1>`;
+  const pair = PAIRS[id];
+  const langBar = pair ? `<div class="lang-bar"><span>Language / 语言</span><a href="${href(pair.en)}" class="${id === pair.en ? 'on' : ''}">English</a><a href="${href(pair.zh)}" class="${id === pair.zh ? 'on' : ''}">简体中文</a></div>` : '';
+  const head = /^<div class="hero"/.test(p.md) ? '' : `<p class="eye">${esc(tab ? tab.t : 'SpatialRT')}</p><h1>${inline(p.t)}</h1>${langBar}`;
   main.innerHTML = `<article class="md">${head}${body}</article>${prevNext(id)}${FOOT}`;
   toc.innerHTML = ctx.toc.length ? `<p>On this page</p>${ctx.toc.map((h) => `<a class="l${h.lv}" href="#${h.id}">${h.html}</a>`).join('')}` : '';
   document.title = `${p.t} - SpatialRT Docs`;

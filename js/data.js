@@ -93,19 +93,61 @@ export const T = {
   orgs: ['Shanghai Artificial Intelligence Laboratory', 'Northwestern Polytechnical University'],
   h1a: 'The engine is off.',
   h1b: 'The world keeps rendering.',
-  news: {
-    tag: 'BREAKING · DEC 2026',
-    text: 'Huawei Ascend 910B/910C NPU native backend released (2.05M FPS, 1080p Ultra-HD, 0 TMU/RT) — Could AIV || AIC core decoupling beat NVIDIA in Embodied RL?',
-    cta: 'Read blog & verify →',
-    href: 'blog/ascend-npu/',
-  },
+  news: null,
   communityNews: {
     tag: 'COMMUNITY · 社区开放',
     text: 'Official Discord & 微信技术交流群 are now live — chat directly with the SpatialRT authors & contributors!',
     cta: 'Discord & 扫码进群 →',
     href: '#help',
   },
-  lead: 'SplitSpace is a 405 KiB pure-CUDA (& native Ascend C) operator that decouples rendering from physics. One read-only copy of the static world serves every environment on the GPU or NPU: 65,535 photoreal worlds and up to 2.05M frames per second on one card, with no OpenGL, no Vulkan, no ray-tracing cores and no game engine in the loop.',
+  lead: 'SplitSpace is a 405 KiB pure-CUDA (& native AMD ROCm/HIP + Huawei Ascend C) operator that decouples rendering from physics. One read-only copy of the static world serves every environment on the GPU or NPU: 65,535 photoreal worlds and up to 2.05M frames per second on one card, with no OpenGL, no Vulkan, no ray-tracing cores and no game engine in the loop.',
+  updates: {
+    eye: 'Latest News · 最新动态',
+    h: 'Recent releases & guides.',
+    lead: 'New chip backends, production Scene Capsule baking guides, and end-to-end qualification standards — available in both English and 中文.',
+    items: [
+      {
+        tag: 'DEC 2026 · AMD ROCm/HIP',
+        hi: 1,
+        title: 'AMD ROCm/HIP Mode-B Backend Merged (PR #7) — 464.6K FPS on MI300X',
+        titleZh: '正式适配 AMD ROCm/HIP Mode-B 后端（PR #7）—— MI300X 实测 46.46 万 FPS',
+        body: 'Special thanks to @alexhegit for contributing the standalone explicit-import ROCm/HIP backend (rocm_hip/) with zero impact on default CUDA builds. Qualified on AMD Instinct MI300X (gfx942: 464,610 FPS pooled median at B=1,024 128×128 12-link FP16 RGB-D; 472,124 FPS at non-square 160×120; 100-iter flat memory) and MI210 (gfx90a: 101,006 FPS controlled baseline), with normalized shared-edge crack-free rasterization.',
+        bodyZh: '感谢 @alexhegit 贡献独立显式导入的 ROCm/HIP 后端（rocm_hip/，对默认 CUDA 零侵入），已在 AMD Instinct MI300X（gfx942 实测 464,610 FPS、非方形 160×120 达 472,124 FPS、100 轮显存平坦）与 MI210（gfx90a 101,006 FPS）完成验收。',
+        links: [
+          {t: 'PR #7', href: 'https://github.com/xkqin/SpatialRT/pull/7'},
+          {t: 'rocm_hip/ README', href: 'https://github.com/xkqin/SpatialRT/blob/main/rocm_hip/README.md'},
+          {t: 'Qualification Guide (EN)', href: 'docs/?p=qualification'},
+          {t: '适配验收标准 (中文)', href: 'docs/?p=qualification-zh'},
+        ],
+      },
+      {
+        tag: 'DEC 2026 · USAGE GUIDES · 使用指南',
+        hi: 1,
+        title: 'Official Bilingual Offline Probe Placement & Backend Qualification Guides',
+        titleZh: '官方中英文离线采样烘焙与新硬件适配验收指南同步上线',
+        body: 'Published two production engineering guides on GitHub and SpatialRT Docs: (1) Offline Probe Placement & High-Quality Baking Guide (7 artifact diagnostics, parallax & Nyquist formulas, 3 proven algorithms for tabletop, 72-building ESDF + 1.6× Z FPS, and 63-corridor Poisson-disk + 64×64 depth auto-push-out, automated Off-Probe Bake QA Gate, and AI Agent prompt template); (2) New-Hardware Backend Qualification Standard (L1–L4 tiers, public Hugging Face capsule & checkpoint manifests, rendering & closed-loop RL gates).',
+        bodyZh: '同步在 GitHub 与官网文档上线两份中英文实产指南：①《离线探针采样点构造与高质量烘焙指南》（含 7 类画质排障、三套生产算法、Off-Probe 自动质检与 AI Agent 提示词模板）；②《新硬件后端适配与验收标准》（含 L1–L4 分级线、Hugging Face 公开场景权重清单、渲染与 RL 闭环达标线）。',
+        links: [
+          {t: 'Baking Guide (EN)', href: 'docs/?p=baking-guide'},
+          {t: '烘焙指南 (中文)', href: 'docs/?p=baking-guide-zh'},
+          {t: 'Qualification (EN)', href: 'docs/?p=qualification'},
+          {t: '验收标准 (中文)', href: 'docs/?p=qualification-zh'},
+        ],
+      },
+      {
+        tag: 'DEC 2026 · BACKENDS & ENGINE',
+        title: 'CUDA v4 Architecture (2.79M FPS, 131K Dynamic Worlds on 4090) & Huawei Ascend 910B/910C NPU',
+        titleZh: 'CUDA v4 架构升级（单卡 4090 跑通 13.1 万动态世界）& 华为昇腾 910B/910C 原生后端',
+        body: 'CUDA v4 delivers up to 2.6× faster 6-DoF Mode-B and 7× lower scratch VRAM on NVIDIA GPUs, while ascend_npu/ brings pure Ascend C rendering (2.05M FPS Mode-A static, 1080p Ultra-HD, 0 TMU/RT) to Huawei Ascend 910B2/910C.',
+        bodyZh: 'CUDA v4 实现通用 6-DoF 最高 2.6× 提速与 7× 临时显存下降；华为昇腾 910B2/910C 纯 Ascend C 软纹理算子（ascend_npu/）支持 205 万 FPS Mode-A 静态与 1080p 超高清渲染。',
+        links: [
+          {t: 'CUDA v4 Architecture', href: 'https://github.com/xkqin/SpatialRT/blob/main/docs/architecture.md'},
+          {t: 'Ascend NPU Blog (EN / 中文)', href: 'blog/ascend-npu/'},
+          {t: 'Supported Hardware', href: 'docs/?p=hardware'},
+        ],
+      },
+    ],
+  },
   stats: [
     {n: 65535, u: 'worlds', l: 'photoreal, on one GPU: 64 x past workstation peaks'},
     {n: 1.01, d: 2, u: 'M FPS', l: 'on one RTX 4090 at 80 x 80, 0.08 MiB per world'},
@@ -183,17 +225,19 @@ export const T = {
         {n: 'Your engine', d: 'if it can write poses into a tensor', s: 'o', add: 1, big: 'N x L x 7', u: 'poses',
           e: 'Any solver that writes the pose of every link into one N x L x 7 tensor per step. SplitSpace reads nothing else from it.'},
       ]},
-      {id: 'gpu', t: 'GPUs & NPUs', sub: 'NVIDIA & Huawei Ascend today, extensible to every chip', rows: [
+      {id: 'gpu', t: 'GPUs & NPUs', sub: 'NVIDIA, AMD ROCm/HIP & Huawei Ascend today, extensible to every chip', rows: [
         {n: 'NVIDIA A800 80 GB', d: 'data centre, sm_80, no ray-tracing cores', s: 'm', big: '543,764', u: 'FPS',
           e: 'One card, 65,535 worlds at 80 x 80 with a static scene, in 11.52 GiB. With 11 moving robot links: 220,075 FPS at 128 x 128, still 65,535 worlds, in 28.60 GiB. On 48 cards: 892.7K FPS at 97.4 % weak scaling.'},
         {n: 'NVIDIA RTX 4090 24 GB', d: 'consumer card, sm_89', s: 'm', big: '1,007,072', u: 'FPS',
           e: 'One card, 65,535 worlds at 80 x 80 in 5.02 GiB, static scene. With 11 moving robot links: 405,913 FPS at 128 x 128 over 8,192 worlds, 83.7 x Isaac Sim 6.2 on the same card.'},
+        {n: 'AMD Instinct MI300X / MI210', d: 'ROCm, HIP (gfx942 / gfx90a), PR #7', s: 'm', big: '464,610', u: 'FPS',
+          e: 'Standalone explicit-import ROCm/HIP Mode-B backend contributed by @alexhegit (rocm_hip/, PR #7): 464,610 FPS pooled median on MI300X (gfx942) and 101,006 FPS on MI210 (gfx90a) on the B=1,024 128 x 128 12-link FP16 RGB-D proxy (472,124 FPS at non-square 160 x 120, 100-iter flat memory), with shared-edge crack-free rasterization.'},
         {n: 'Huawei Ascend 910B2 64 GB', d: 'pure AI NPU, 48 AIV + 24 AIC, 0 TMU / 0 RT', s: 'm', big: '2,050,669', u: 'FPS',
-          e: 'First non-NVIDIA port (`ascend_npu/`, CANN 8.5.2, hand-crafted 256-lane SIMD software TMU): 2.05M FPS Mode-A static (87.55 dB PSNR vs A800), 21,531 FPS Mode-B 360 LightField + 12-link robot + shadow across 65,535 worlds (62.96 dB), plus 1080p SSAA & 720p S=1024 rendering. 48 AIV vector cores render physically decoupled from 24 AIC Cube cores on 64 GB HBM2e — open call for community RL verification PRs!'},
+          e: 'First non-NVIDIA port (`ascend_npu/`, CANN 8.5.2, hand-crafted 256-lane SIMD software TMU): 2.05M FPS Mode-A static (87.55 dB PSNR vs A800), 21,531 FPS Mode-B 360 LightField + 12-link robot + shadow across 65,535 worlds (62.96 dB), plus 1080p SSAA & 720p S=1024 rendering. 48 AIV vector cores render physically decoupled from 24 AIC Cube cores on 64 GB HBM2e.'},
         {n: 'NVIDIA A100, H100, H800', d: 'headless data-centre cards', s: 's', big: '6 to 10', u: 'GiB freed',
           e: 'The paper names these cluster cards where native RTX cameras fail with VK_ERROR_INCOMPATIBLE_DRIVER: the two-line adapter skips that stack and frees 6 to 10 GiB. Every number it prints was measured on A800s or on one RTX 4090.'},
-        ...[['AMD', 'ROCm, HIP'], ['Intel', 'oneAPI, SYCL'], ['Apple silicon', 'Metal']].map(([n, d]) => ({n, d, s: 'o', big: '4', u: 'kernels to port',
-          e: 'Not there yet. SplitSpace is four compute kernels, tensors in and tensors out: no graphics API, no ray-tracing hardware. What a port has to move is compute code, to this backend.'})),
+        ...[['Intel', 'oneAPI, SYCL'], ['Apple silicon', 'Metal']].map(([n, d]) => ({n, d, s: 'o', big: '4', u: 'kernels to port',
+          e: 'Open or in-progress community port. SplitSpace is four compute kernels, tensors in and tensors out: no graphics API, no ray-tracing hardware. See our Backend Qualification Standard in Docs.'})),
         {n: 'More China-made chips', t: 'Other China-made GPUs and AI chips', s: 'o', big: '4', u: 'kernels to port',
           tags: ['Hygon DCU', 'Cambricon MLU', 'Moore Threads', 'MetaX', 'Biren', 'Iluvatar CoreX', 'Enflame', 'Baidu Kunlun', 'Sophgo'],
           e: "Huawei Ascend 910B/910C is now live in `ascend_npu/`. The door is wide open for the rest: no graphics API, no ray-tracing hardware, four compute kernels to move to each chip's toolchain."},
@@ -232,7 +276,7 @@ export const T = {
     links: [
       {ico: 'discord', t: 'Discord Community', d: 'Real-time global Q&A, simulator adapters & GPU/NPU ports · 国际技术交流社区', href: 'https://discord.gg/b6hfTtGtDU'},
       {ico: 'wechat', t: 'WeChat Group · 微信技术交流群', d: 'Scan the QR code on the left (or tap to open full-size QR) · 点击查看高清群二维码', href: 'media/img/wechat_qr.png?v=1'},
-      {ico: 'docs', t: 'Documentation · 使用文档', d: 'Install, quickstart, simulator adapters, API', href: 'docs/'},
+      {ico: 'docs', t: 'Documentation · 使用文档 (EN / 中文)', d: 'Install, offline baking guide, backend qualification standard & API', href: 'docs/'},
       {ico: 'issue', t: 'GitHub Issues', d: 'Bug reports, feature requests & verification PRs', href: LINKS.issues},
     ],
     note: 'Discord: discord.gg/b6hfTtGtDU · 微信群与 Discord 中英文讨论均欢迎！',
@@ -406,7 +450,7 @@ export const T = {
     line: 'SpatialRT. Rendering as a tensor operation.',
   },
   // the bar at the top: pages of the site + community jump, then external icons
-  nav: [['docs/', 'Docs'], ['blog/', 'Blog'], ['#help', 'Community · 社区']],
+  nav: [['#updates', 'News · 动态'], ['docs/', 'Docs'], ['blog/', 'Blog'], ['#help', 'Community · 社区']],
 };
 
 export const CONCEPTS = [
