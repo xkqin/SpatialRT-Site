@@ -41,7 +41,9 @@ function compare(host) {
   const v = make('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('playsinline', '');
   const st = {x: 0.5, xt: 0.5, touched: false, depth: false, vis: false, loaded: false};
   const tagR = $('.tag.r', host);
-  const setMode = (depth) => { st.depth = depth; tagR.innerHTML = depth ? '<b>METRIC DEPTH</b>same operator, same pass' : '<b>ENGINE OFF</b>SplitSpace, pure CUDA'; };
+  const rgbTag = host.dataset.tagRgb || (tagR ? tagR.innerHTML : '<b>ENGINE OFF</b>SplitSpace, pure CUDA');
+  const depthTag = host.dataset.tagDepth || '<b>METRIC DEPTH</b>same operator, same pass';
+  const setMode = (depth) => { st.depth = depth; if (tagR) tagR.innerHTML = depth ? depthTag : rgbTag; };
   $$('.cmp-mode button', host.parentElement).forEach((b) => b.addEventListener('click', () => {
     $$('.cmp-mode button', host.parentElement).forEach((x) => x.classList.toggle('on', x === b)); setMode(b.dataset.d === 'depth');
   }));
