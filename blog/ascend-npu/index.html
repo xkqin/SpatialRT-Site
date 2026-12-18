@@ -55,9 +55,9 @@
   </header>
 
   <figure class="fig wide">
-    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/bigcity_1080p_ssaa.jpg?v=2" data-src="../../media/ascend/bigcity_1080p_ssaa.mp4?v=2" aria-label="1920x1080 2x2-SSAA Ultra-HD UE 5.8.2 BigCity Full-Lumen skyscraper boulevard dual-camera perspective and metric depth rendered live on Huawei Ascend 910B2"></video></div>
-    <figcaption class="en-only"><b>1920 &times; 1080 Ultra-HD dual-camera architectural synthesis rendered live on one Huawei Ascend 910B2 (0 GPU / 0 RT / 0 TMU).</b> UE 5.8.2 <code>Big_City_LVL</code> Full-Lumen glass-curtain reflections and carved neoclassical stone facades synthesized directly on DaVinci AIV vector cores at <code>2048 &times; 1152</code> supersampled resolution alongside a synchronized street-corridor perspective (<code>1024 &times; 576</code>) and continuous FP16 metric depth <code>Z*</code>. Pure NPU kernel execution across all 192 dual-camera views took just <b>0.40 s</b>.</figcaption>
-    <figcaption class="zh-only"><b>华为昇腾 Huawei Ascend 910B2（0 光追核 / 0 光栅器 / 0 TMU）实机直出的 1920 &times; 1080 超高清双机位城市建筑大片。</b>UE 5.8.2 <code>Big_City_LVL</code> 全 Lumen 摩天楼玻璃幕墙镜面反射、古典石柱雕花与阳光长街纵深，完全由昇腾 DaVinci AIV 向量核在 <code>2048 &times; 1152</code> 超采样分辨率下实时输出，并同步生成街道纵深第二机位（<code>1024 &times; 576</code>）与连续 FP16 度量深度场 <code>Z*</code>——全片 192 路双机位画面纯 NPU 算子总耗时仅 <b>0.40 秒</b>。</figcaption>
+    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/bigcity_1080p_ssaa.jpg?v=3" data-src="../../media/ascend/bigcity_1080p_ssaa.mp4?v=3" aria-label="1920x1080 2560x1440-SSAA Ultra-HD UE 5.8.2 Interstate-58 skyscraper canyon helicopter flight with 94 moving vehicles and directional sun shadows rendered live on Huawei Ascend 910B2"></video></div>
+    <figcaption class="en-only"><b>1920 &times; 1080 Ultra-HD helicopter cinema shot with 94 moving highway vehicles rendered live on one Huawei Ascend 910B2 (0 GPU / 0 RT / 0 TMU).</b> Synthesized directly on 48 DaVinci AIV vector cores at <code>2560 &times; 1440</code> supersampled resolution from an <code>S = 1024</code> (6.29 MP/probe) Full-Lumen capsule fused with <b>94 dynamic multi-material vehicles (44,028 triangles: box trucks, sprinter vans, SUVs, and sedans)</b> and live directional highway sun shadows (<b>51.23 s</b> pure NPU kernel time across 180 <code>2560 &times; 1440</code> views).</figcaption>
+    <figcaption class="zh-only"><b>华为昇腾 Huawei Ascend 910B2（0 光追核 / 0 光栅器 / 0 TMU）实机直出的 1920 &times; 1080 超高清高架动态车流航拍大片。</b>完全由单张昇腾 910B2 的 48 颗 DaVinci AIV 向量核在 <code>2560 &times; 1440</code> 超采样分辨率下直出：将 UE 5.8.2 <code>S = 1024</code>（单探针 629 万像素）摩天楼峡谷全景光场与下方高架双向行驶的 <b>94 辆高模流线型动态车辆（44,028 个三角面片：厢式货车、红白轻客、SUV 与轿车）及实时低角度方向太阳长阴影</b> 融合输出（180 帧 <code>2560 &times; 1440</code> 超采样画面纯 NPU 算子耗时 <b>51.23 秒</b>）。</figcaption>
   </figure>
 
   <ul class="kpi wide">
@@ -93,36 +93,36 @@
   </div>
 
   <figure class="fig wide">
-    <div class="cmp" data-src="../../media/ascend/ascend_parity_cmp.mp4?v=2" data-poster="../../media/ascend/ascend_parity_cmp.jpg?v=2" data-tag-rgb="<b>HUAWEI ASCEND 910B2</b>48 AIV Cores &middot; 0 GPU / 0 RT / 0 TMU" data-tag-depth="<b>ASCEND 910B2 DEPTH Z*</b>FP16 metric depth, same NPU pass" aria-label="Interactive slider comparing UE 5.8.2 Full-Lumen reference on the left with live Huawei Ascend 910B2 NPU RGB and metric depth on the right">
+    <div class="cmp" data-src="../../media/ascend/ascend_parity_cmp.mp4?v=3" data-poster="../../media/ascend/ascend_parity_cmp.jpg?v=3" data-tag-rgb="<b>HUAWEI ASCEND 910B2</b>48 AIV Cores &middot; 0 GPU / 0 RT / 0 TMU" data-tag-depth="<b>ASCEND 910B2 DEPTH Z*</b>Moving vehicles + skyscrapers, same pass" aria-label="Interactive slider comparing live UE 5.8.2 Full-Lumen moving highway traffic on the left with live Huawei Ascend 910B2 NPU RGB and metric depth on the right">
       <canvas></canvas>
-      <div class="tag l"><b>UE 5.8.2 REFERENCE</b>Full-Lumen architectural scene</div>
+      <div class="tag l"><b>UE 5.8.2 LIVE</b>Full-Lumen + moving freeway traffic</div>
       <div class="tag r"><b>HUAWEI ASCEND 910B2</b>48 AIV Cores &middot; 0 GPU / 0 RT / 0 TMU</div>
       <div class="grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
       <div class="ld">loading Huawei Ascend 910B2 footage</div>
     </div>
     <div class="cmp-bar">
-      <figcaption class="en-only"><b>Drag the line or toggle Metric Depth.</b> Left: UE 5.8.2 Full-Lumen reference. Right: rendered live on <b>Huawei Ascend 910B2</b> (bit-exact lossless RGB match before H.264 encoding; <b>0.15 s</b> total NPU time across 96 <code>960 &times; 960</code> frames).</figcaption>
-      <figcaption class="zh-only"><b>左右拖动滑块或点击右侧切换度量深度。</b>左侧：UE 5.8.2 Full-Lumen 参考画面；右侧：<b>华为昇腾 Ascend 910B2</b> 实机算子直出（编码前 RGB 逐像素零误差一致，96 帧 <code>960 &times; 960</code> 画面纯 NPU 耗时仅 <b>0.15 秒</b>）。</figcaption>
+      <figcaption class="en-only"><b>Drag the line across moving traffic or toggle Metric Depth.</b> Left: live Unreal Engine 5.8.2 Full-Lumen reference. Right: rendered live on <b>Huawei Ascend 910B2</b> with <code>S = 1024</code> probes, 94 moving vehicles, directional sun shadows, and single-pass metric depth <code>Z*</code> (<b>27.50 dB</b> end-to-end decoded parity; <b>24.49 s</b> NPU time across 150 supersampled views).</figcaption>
+      <figcaption class="zh-only"><b>在行驶的高架车流上左右拖动滑块，或切换右侧度量深度 <code>Z*</code>。</b>左侧：UE 5.8.2 Full-Lumen 原生实时渲染；右侧：<b>华为昇腾 Ascend 910B2</b> 实机算子直出（<code>S = 1024</code> 全景光场 + 94 辆行驶车辆 + 低角度方向太阳长阴影，同趟直出包含动态车辆三维剪影的度量深度 <code>Z*</code>，全片 150 帧纯 NPU 耗时 <b>24.49 秒</b>）。</figcaption>
       <div class="seg cmp-mode"><button class="on" data-d="rgb" type="button">Ascend RGB</button><button data-d="depth" type="button">Metric depth Z*</button></div>
     </div>
   </figure>
 
   <figure class="fig wide">
-    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/bigcity_720p_s1024.jpg?v=2" data-src="../../media/ascend/bigcity_720p_s1024.mp4?v=2" aria-label="1920x1080 multi-angle 360-degree free-viewpoint spherical lightfield raymarching with S=1024 probes on Huawei Ascend 910B2"></video></div>
-    <figcaption class="en-only"><b>Multi-angle 360&deg; Free-Viewpoint Architectural LightField at 1920 &times; 1080 (P = 20, S = 1024 — 6.29 MP/probe, 64&times; higher texel density than S = 128).</b> Three simultaneous 6-DoF camera perspectives that were never pre-rendered in Unreal Engine — a sweeping boulevard crane &amp; lateral dolly, a low-altitude <code>+16&deg;</code> upward architectural facade parallax gaze, and live 360&deg; raymarched metric depth <code>Z*</code> — synthesized purely by 5-step spherical fixed-point raymarching on <b>Huawei Ascend 910B2</b>.</figcaption>
-    <figcaption class="zh-only"><b>华为昇腾 Ascend 910B2 实机 360&deg; 多机位自由视角全景光场 1920 &times; 1080 成片（P = 20, S = 1024 —— 单探针 629 万像素，纹素密度较 S=128 暴增 64 倍）。</b>主画面执行从未在 UE5 中预渲染过的 6-DoF 城市大道横向摇臂漫游，右下同步直出低空 <code>+16&deg;</code> 仰视摩天楼幕墙视差机位与 360&deg; 球面光线步进度量深度 <code>Z*</code>，由昇腾 AIV 向量核逐像素 5 步球面不动点迭代实时合成。</figcaption>
+    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/bigcity_720p_s1024.jpg?v=3" data-src="../../media/ascend/bigcity_720p_s1024.mp4?v=3" aria-label="1920x1080 multi-angle 360-degree free-viewpoint moving highway traffic director's cut with S=1024 probes on Huawei Ascend 910B2"></video></div>
+    <figcaption class="en-only"><b>Multi-angle 360&deg; Free-Viewpoint Moving-Traffic Director's Cut at 1920 &times; 1080 (P = 45, S = 1024 — 6.29 MP/probe).</b> Three simultaneous 6-DoF perspectives over the live 94-vehicle highway that were never pre-rendered as 2D frames in Unreal Engine — a reverse skyline canyon glide tracking oncoming &amp; outgoing trucks, vans, and sedans, a synchronized <code>-16&deg;</code> banking helicopter turn, and live metric depth <code>Z*</code> with crisp moving-vehicle silhouettes — rendered 100% live on <b>Huawei Ascend 910B2</b>.</figcaption>
+    <figcaption class="zh-only"><b>华为昇腾 Ascend 910B2 实机 360&deg; 多机位自由视角高架车流导演剪辑版（1920 &times; 1080，P = 45, S = 1024 —— 单探针 629 万像素）。</b>三个从未在 UE5 中预渲染过的 6-DoF 自由机位同屏直出：主画面反向俯瞰天际线并实时追踪双向行驶的货车、红色轻客与轿车车流，右上同步直出 <code>-16&deg;</code> 倾转直升机侧掠机位，右下同趟输出清晰呈现每辆移动汽车三维轮廓的度量深度场 <code>Z*</code>。</figcaption>
   </figure>
 
   <figure class="fig wide">
-    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/urban_districts_quad.jpg?v=2" data-src="../../media/ascend/urban_districts_quad.mp4?v=2" aria-label="Four distinct UE 5.8.2 BigCity urban districts rendered live at 1920x1080 on Huawei Ascend 910B2"></video></div>
-    <figcaption class="en-only"><b>Four-district UE 5.8.2 metropolis simultaneous lightfield tour (<code>4 &times; 960 &times; 540 = 1920 &times; 1080</code>) on Huawei Ascend 910B2.</b> Financial District skyscrapers, Commercial Plaza glass curtain walls, Downtown South neoclassical stone blocks, and Southwest Boulevard rendered via our hand-crafted 256-lane SIMD software TMU on DaVinci AIV cores (<b>12.58 s</b> total NPU kernel time across 384 HD views).</figcaption>
-    <figcaption class="zh-only"><b>华为昇腾 Ascend 910B2 四大 UE 5.8.2 城市街区同屏 1080p 自由视角光场漫游（<code>4 &times; 960 &times; 540</code>）。</b>金融中心摩天楼群、商业广场玻璃幕墙、市中心古典石材街区与西南阳光大道，完全依靠昇腾 DaVinci AIV 向量核手搓 256 通道 SIMD 软件纹理单元直出（384 帧高清画面纯 NPU 耗时 <b>12.58 秒</b>）。</figcaption>
+    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/urban_districts_quad.jpg?v=3" data-src="../../media/ascend/urban_districts_quad.mp4?v=3" aria-label="Four native S=1024 Ultra-HD indoor and outdoor UE 5.8.2 Full-Lumen scenes rendered live at 1920x1080 on Huawei Ascend 910B2"></video></div>
+    <figcaption class="en-only"><b>Four native <code>S = 1024</code> Ultra-HD indoor &amp; outdoor Full-Lumen worlds rendered live at 1920 &times; 1080 (<code>4 &times; 960 &times; 540</code>) on Huawei Ascend 910B2.</b> Interstate-58 moving freeway traffic, a two-story glass skylight shopping atrium, a tungsten Edison-lit artisan cafe interior, and a fresh-produce market plaza synthesized directly on DaVinci AIV vector cores (<b>57.53 s</b> pure NPU kernel time across 600 supersampled <code>1280 &times; 720</code> views).</figcaption>
+    <figcaption class="zh-only"><b>华为昇腾 Ascend 910B2 四大原生 <code>S = 1024</code> 室内外全 Lumen 超高清实景同屏漫游（<code>4 &times; 960 &times; 540 = 1920 &times; 1080</code>）。</b>Interstate-58 高架动态车流、双层玻璃采光天幕商场中庭、暖光爱迪生灯泡精品咖啡馆内景与生鲜市集阳光广场，全部在 <code>1280 &times; 720</code> 超采样精度下由昇腾 DaVinci AIV 向量核实机直出（600 幅超高清画面纯 NPU 耗时 <b>57.53 秒</b>）。</figcaption>
   </figure>
 
   <figure class="fig wide">
-    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/wall64_metropolis.jpg?v=2" data-src="../../media/ascend/wall64_metropolis.mp4?v=2" aria-label="64 concurrent heterogeneous photorealistic 3D urban worlds rendered live at 1920x1080 on Huawei Ascend 910B2"></video></div>
-    <figcaption class="en-only"><b>64 heterogeneous photorealistic 3D urban worlds live wall (<code>8 &times; 8</code> @ 1920 &times; 1080) on one Huawei Ascend 910B2.</b> 64 distinct city avenues, overpasses, plazas, and skyscraper canyons gliding simultaneously along independent 6-DoF camera trajectories (<b>11.59 s</b> NPU time across 5,760 raymarched views; scaling up to <b>65,535 concurrent worlds</b> and <b>2,050,669 FPS</b> at RL resolution).</figcaption>
-    <figcaption class="zh-only"><b>单张华为昇腾 Ascend 910B2 实机直出的 64 路异构写实三维城市同步渲染墙（<code>8 &times; 8</code> @ 1920 &times; 1080）。</b>64 个互不相同的城市主干道、高架立交、商业广场与摩天楼峡谷各自沿独立 6-DoF 相机轨迹同步漫游（5,760 路光场画面纯 NPU 耗时仅 <b>11.59 秒</b>；在标准具身 RL 分辨率下单卡最高可扩展至 <b>65,535 并发世界</b>与 <b>205 万 FPS</b>）。</figcaption>
+    <div class="frame"><video muted loop playsinline preload="none" poster="../../media/ascend/wall64_metropolis.jpg?v=3" data-src="../../media/ascend/wall64_metropolis.mp4?v=3" aria-label="64 concurrent native S=1024 photorealistic 3D indoor and moving-traffic urban worlds rendered live at 1920x1080 on Huawei Ascend 910B2"></video></div>
+    <figcaption class="en-only"><b>64 concurrent native <code>S = 1024</code> 3D worlds live wall (<code>8 &times; 8</code> @ 1920 &times; 1080) on one Huawei Ascend 910B2.</b> 24 multi-angle moving-traffic highway streams interleaved with 40 skylight atrium, fresh-produce market, skyscraper entrance, and artisan cafe 6-DoF streams gliding simultaneously (<b>24.56 s</b> pure NPU time across 7,680 <code>S = 1024</code> views; scaling up to <b>65,535 concurrent worlds</b> and <b>2,050,669 FPS</b> on the separate 80&times;80 RL benchmark).</figcaption>
+    <figcaption class="zh-only"><b>单张华为昇腾 Ascend 910B2 实机直出的 64 路原生 <code>S = 1024</code> 写实三维动态世界同步渲染墙（<code>8 &times; 8</code> @ 1920 &times; 1080）。</b>24 路不同机位的实时移动车流高架画面与 40 路玻璃天幕商场、生鲜广场、摩天楼门厅及暖光咖啡馆 6-DoF 轨迹同屏丝滑演进（7,680 幅 <code>S = 1024</code> 画面纯 NPU 耗时仅 <b>24.56 秒</b>；在独立 80&times;80 具身 RL 基准下单卡最高可扩展至 <b>65,535 并发世界</b>与 <b>205 万 FPS</b>）。</figcaption>
   </figure>
 
   <div class="col">
@@ -226,9 +226,9 @@
         <tr><td>Mode-B Static (360&deg; LightField, P=42, S=128)</td><td class="n">80&times;80 @ 65,535</td><td class="n">36,675 FPS</td><td class="n">67.43 dB PSNR</td></tr>
         <tr class="us"><td>Mode-B + 12-Link PBR Robot + Contact Shadow</td><td class="n">80&times;80 @ 65,535</td><td class="n">21,531 FPS</td><td class="n">62.96 dB PSNR</td></tr>
         <tr class="us"><td>Mode-B + 12-Link Robot + Shadow (Async H2D + Sync)</td><td class="n">128&times;128 @ 32,768</td><td class="n">10,725 FPS (13.4K 1-pose)</td><td class="n">99.97 % &le; 1/255</td></tr>
-        <tr><td>Ultra-HD BigCity 1080p Dual-Camera Architectural Avenue</td><td class="n">1920&times;1080 (2&times;2-SSAA)</td><td class="n">0.40 s / 192 views</td><td class="n">Full-Lumen + Cam-2 + Z*</td></tr>
-        <tr><td>Ultra-HD BigCity 1080p 360&deg; Multi-Angle LightField (P=20, S=1024)</td><td class="n">1920&times;1080 (3-Angle)</td><td class="n">23.96 s / 360 views</td><td class="n">6.29 MP/probe (64&times; S=128)</td></tr>
-        <tr><td>64-World Heterogeneous Metropolis Live Wall (8&times;8 Grid)</td><td class="n">1920&times;1080 (64 Worlds)</td><td class="n">11.59 s / 5,760 views</td><td class="n">64 Distinct Urban Capsules</td></tr>
+        <tr><td>Ultra-HD Interstate-58 Skyscraper Freeway + 94 Moving Vehicles (S=1024)</td><td class="n">1920&times;1080 (2560&times;1440 SSAA)</td><td class="n">51.23 s / 180 views</td><td class="n">44,028 Tris + Sun Shadows</td></tr>
+        <tr><td>Ultra-HD Multi-Angle 360&deg; Moving-Traffic Director's Cut (P=45, S=1024)</td><td class="n">1920&times;1080 (3-Angle + Z*)</td><td class="n">72.33 s / 360 views</td><td class="n">6.29 MP/probe + Live Fleet</td></tr>
+        <tr><td>64-World Native S=1024 Indoor &amp; Moving-Traffic Live Wall (8&times;8 Grid)</td><td class="n">1920&times;1080 (64 Worlds)</td><td class="n">24.56 s / 7,680 views</td><td class="n">24 Highway + 40 Atrium/Cafe</td></tr>
       </tbody>
     </table></div>
 
